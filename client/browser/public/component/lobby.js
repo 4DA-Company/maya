@@ -103,7 +103,7 @@ export class Lobby extends Component {
       <div class="container" part="container">
         <!-- Logotype -->
         <div class="header-logo" part="header-logo">
-          <img src="logo.jpeg" alt="Logo" part="logo-img"> ALADINO ADMIN
+          <img src="logo.jpeg" alt="Logo" part="logo-img">ORCA STUDIO
         </div>
 
         <!-- Quick Import Action Buttons (Beneath Logotype) -->

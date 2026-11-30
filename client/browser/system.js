@@ -18,7 +18,7 @@ module.exports = class extends require('maya').StandardSession{
         this.signin(this.credential)
     }
 
-    onGranted(data){}
+    onGranted(data){ console.log('granted!!!!')}
 
     onDenied(data){}
 }

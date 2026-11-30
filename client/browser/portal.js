@@ -29,7 +29,7 @@ class NonSecure{
                 this.onAction(action, payload, context, ws)
             })
 
-            ws.on('close', () => this.onClose(ws))
+            ws.on('close', () => this.onClose(context, ws))
         });
 
 
