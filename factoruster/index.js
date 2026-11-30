@@ -23,7 +23,8 @@ class Console extends require('./system') {
         }
 
         this.request(this.address, config.peers.factoruster, 'p', params)
-        factorizeParallel(params.n).then(result => portal.send('access', {granted: true, message: {id: 'result', data: result}}, context, ws)) 
+        portal.send('access', {granted: true, message: {id: 'init', data: {}}})
+        //factorizeParallel(params.n).then(result => portal.send('access', {granted: true, message: {id: 'result', data: result}}, context, ws)) 
     }
 
     onDenied(data){
@@ -34,6 +35,7 @@ class Console extends require('./system') {
 
     onResponse(id, packet){
         const data = JSON.parse(packet.transformer.data)
+        console.log(id, data)
         switch(id){
             case 's' : portal.send('result', data, this.client.context, this.client.ws); break;
             case 'p' : portal.send('result', data, this.client.context, this.client.ws); break;
@@ -44,8 +46,7 @@ class Console extends require('./system') {
     handleClientRequest(id, data) {
         console.log(id, data)
         switch (id) {
-            case 'p' :;
-            case 's' : this.request(this.address, config.peers.factoruster, id, data); break;
+            case 'factorize' : this.request(this.address, config.peers.factoruster, data.mode == 'parallel'? 'p': 's', data); break;
             /**the rest of the protocol between console and peers */
         }
     }
@@ -99,13 +100,10 @@ const portal = new class extends require('./portal').NonSecure {
     }
 
     handleRequest(id, data, context, ws) {
-        switch (id) {
+        /*switch (id) {
             case 'factorize': this.handleFactorize(data, context, ws)
-        }
-        context.console?.handleClientRequest(
-            data.mode == 'parallel' ? 'p' : 's', 
-            data
-        )
+        }*/
+        context.console?.handleClientRequest(id,  data )
     }
 
     handleFactorize(data, context, ws) {

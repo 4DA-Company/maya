@@ -12,6 +12,7 @@ export class Dashboard extends Component {
   update(payload) {
     const { id, data } = payload
     switch (id) {
+      case 'init': this.render(); break;
       case 'result': this.factorizer.update(data); break;
     }
 
