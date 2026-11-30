@@ -1,6 +1,4 @@
 const config = require('./config')
-const { factorizeParallel } = require('./parallel')
-const { factorizeSingle } = require('./single')
 
 class Console extends require('./system') {
     constructor(config) {
@@ -23,8 +21,7 @@ class Console extends require('./system') {
         }
 
         this.request(this.address, config.peers.factoruster, 'p', params)
-        portal.send('access', {granted: true, message: {id: 'init', data: {}}})
-        //factorizeParallel(params.n).then(result => portal.send('access', {granted: true, message: {id: 'result', data: result}}, context, ws)) 
+        portal.send('access', {granted: true, message: {id: 'init', data: {}}}, context, ws)
     }
 
     onDenied(data){
@@ -100,16 +97,6 @@ const portal = new class extends require('./portal').NonSecure {
     }
 
     handleRequest(id, data, context, ws) {
-        /*switch (id) {
-            case 'factorize': this.handleFactorize(data, context, ws)
-        }*/
         context.console?.handleClientRequest(id,  data )
-    }
-
-    handleFactorize(data, context, ws) {
-        if (data.mode == 'parallel')
-            factorizeParallel(data.n).then(result => this.send('result', result, context, ws))
-        else
-            this.send('result', factorizeSingle(data.n), context, ws)
     }
 }
