@@ -27,13 +27,13 @@ html, body {
 }
 
 #dashboard {
-  _display: none;
+  display: none;
   width: 100vw;
   height: 100vh;
 }
 
 #lobby {
-  display: flex;
+  _display: flex;
   width: 100vw;
   height: 100vh;
 
