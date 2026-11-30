@@ -45,7 +45,7 @@ main-dashboard::part(container) {
   justify-content: center;
   width: 100%;
   box-sizing: border-box;
-  background: black
+  background: black;
   min-height: 100vh;
 }
 
@@ -158,6 +158,57 @@ main-dashboard::part(value) {
   color: #00ff66;
   font-weight: 700;
   word-break: break-all;
+}
+
+main-dashboard::part(input-row) {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+main-dashboard::part(input-n) {
+  flex: 1;
+  min-width: 0;
+}
+
+main-dashboard::part(deadline-box) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 110px;
+  padding: 0.35rem 0.6rem;
+  background: #000;
+  border: 1px solid #334155;
+  border-radius: 4px;
+}
+
+main-dashboard::part(deadline-label) {
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+main-dashboard::part(input-deadline) {
+  padding: 0.15rem 0 0 0;
+  background: transparent;
+  border: none;
+  color: #7ef9f0;
+  font-family: monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  width: 100%;
+}
+
+main-dashboard::part(input-deadline):focus {
+  outline: none;
+}
+
+main-dashboard::part(status-timeout) {
+  padding: 0.75rem;
+  background: #0b0f19;
+  border-left: 3px solid #f59e0b;
+  color: #fbbf24;
+  font-size: 0.9rem;
 }
 
 /* Factorizer style*/

@@ -21,9 +21,13 @@ export class Dashboard extends Component {
   render() {
     this.shadowRoot.innerHTML = `
     <div part="container">
-      <main-factorizer
+      <!--main-factorizer
         id="factorizer"
-        exportparts="container: factorizer-container, header, controls, input, mode-group, mode-btn, mode-btn-active, solve-btn, status, result-panel, metric-row, label, value"></main-factorizer>
+        exportparts="container: factorizer-container, header, controls, input, mode-group, mode-btn, mode-btn-active, solve-btn, status, result-panel, metric-row, label, value"></main-factorizer-->
+        <main-factorizer
+          id="factorizer"
+          exportparts="container: factorizer-container, header, controls, input-row, input, input-n, deadline-box, deadline-label, input-deadline, mode-group, mode-btn, mode-btn-active, solve-btn, status, status-timeout, result-panel, metric-row, label, value"
+        ></main-factorizer>        
     </div>
   `;
     this.listen();
