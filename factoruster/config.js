@@ -3,7 +3,7 @@ module.exports = {
     home: 'public',
 
     peers: {
-        factorizer: 'factorizer.satpm.compute.maya.4da'
+        factoruster: 'factoruster.compute.maya.4da'
     },
 
     network: {

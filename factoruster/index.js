@@ -21,6 +21,8 @@ class Console extends require('./system') {
             loading: false,
             result: null
         }
+
+        this.request(this.address, config.peers.factoruster, 'p', params)
         factorizeParallel(params.n).then(result => portal.send('access', {granted: true, message: {id: 'result', data: result}}, context, ws)) 
     }
 
@@ -30,10 +32,20 @@ class Console extends require('./system') {
             portal.send('access', {granted: false, message: this.credential }, context, ws)
     }
 
+    onResponse(id, packet){
+        const data = JSON.parse(packet.transformer.data)
+        switch(id){
+            case 's' : portal.send('result', data, this.client.context, this.client.ws); break;
+            case 'p' : portal.send('result', data, this.client.context, this.client.ws); break;
+        }
+    }
+
 
     handleClientRequest(id, data) {
         console.log(id, data)
         switch (id) {
+            case 'p' :;
+            case 's' : this.request(this.address, config.peers.factoruster, id, data); break;
             /**the rest of the protocol between console and peers */
         }
     }
@@ -50,15 +62,7 @@ const portal = new class extends require('./portal').NonSecure {
     }
 
     onConnection(context, ws) {
-        /*const data = {
-            n: 1000000000102000000002457 + Math.floor((2 * Math.random() - 1) * 1000),
-            mode: 'parallel',
-            loading: false,
-            result: null
-        }
-        factorizeParallel(data.n).then(result => this.send('result', result, context, ws))*/
         this.send('init', {}, context, ws)
-
     }
 
     onClose(context, ws){
@@ -98,7 +102,10 @@ const portal = new class extends require('./portal').NonSecure {
         switch (id) {
             case 'factorize': this.handleFactorize(data, context, ws)
         }
-        //context.console?.handleClientRequest(id, data)
+        context.console?.handleClientRequest(
+            data.mode == 'parallel' ? 'p' : 's', 
+            data
+        )
     }
 
     handleFactorize(data, context, ws) {
